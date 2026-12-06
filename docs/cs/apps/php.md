@@ -51,13 +51,13 @@ Počet workerů budete velmi pravděpodobně chtít změnit v případě, že p�
 
 Aplikace na Roští běží za reverzní proxy, resp. za dvěma, kde jedna je na našem load balanceru a druhá uvnitř kontejneru s aplikací. V obou případech se o proxy stará webový server Nginx.
 
-Z tohoto důvodu může špatně fungovat detekce HTTPS nebo si některé frameworky mohou špatně detekovat IP adresu či doménu, na které běží. Je tedy nutné v kódu počítat s tím, že reálná IP adresa uživatele a protokol chodí v několika `X-` hlavičkách.
+Z tohoto důvodu může špatně fungovat detekce HTTPS nebo si některé frameworky mohou špatně detekovat IP adresu či doménu, na které běží. IP adresu návštěvníka najdete v hlavičce `X-Real-Ip` a původní protokol v `X-Forwarded-Proto`.
 
 ```
 Host: app-xxxx.rostiapp.cz
-X-Forwarded-For: 90.154.122.8
+X-Forwarded-For: 203.0.113.42
 X-Forwarded-Proto: https
-X-Real-Ip: 90.154.122.8
+X-Real-Ip: 203.0.113.42
 ```
 
 S tímto má problém třeba WordPress, který špatně detekuje HTTPS a končí v redirect smyčce. Snadno se to dá obejít tímto nastavením ve `wp-config.php`:

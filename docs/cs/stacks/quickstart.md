@@ -241,6 +241,12 @@ V sekci **Domény** lze vybrat dva režimy HTTPS:
 
 Vybraný režim se uloží tlačítkem **Uložit** a platí pro všechny domény stacku. HTTP stále používá port 80; požadavky na ACME HTTP-01 ověření se v režimu passthrough předají vašemu HTTP serveru. V Compose proto vystavte také port `443:443`. Limity počtu připojení platí v obou režimech se stejnými prahy: v passthrough se počítají TCP spojení a nadlimitní spojení se ukončí, zatímco spravované HTTP používá dosavadní pravidla a chybu 503. Více HTTP/2 požadavků uvnitř jednoho šifrovaného spojení nelze na proxy samostatně počítat. TLS passthrough nelze kombinovat s režimem sleepy.
 
+### Hlavičky reverzní proxy
+
+Při předávání HTTP požadavků na port 80 stacku nastavuje reverzní proxy Roští hlavičky `X-Forwarded-For`, `X-Forwarded-Proto` a `X-Real-Ip`. IP adresu návštěvníka najdete v `X-Real-Ip` a původní protokol (`http` nebo `https`) v `X-Forwarded-Proto`.
+
+Proxy se připojuje z několika IP adres v rozsahu `10.0.11.0/24`. Pokud vaše služba přijímá spojení přímo od reverzní proxy Roští, použijte tento rozsah při nastavení důvěryhodných proxy.
+
 ### Přístup do externích docker registry
 
 Poslední důležitá karta jsou Docker registries, v administrace jako *Registry*. Tam můžete přidat přihlašovací údaje ke konkrétním registrům s Docker obrazy. Jedná se o frontend pro `docker login` a pokud přes `docker login` přidáte nějaké registry, tak se objeví i v administraci. Díky tomu budete moci používat privátní registry s obrazy.
