@@ -2,6 +2,9 @@
 
 Read `~/AGENTS.md` at the start of each agent session. Keep credentials private.
 
+When pushing changes to this repository, always push directly to `master`,
+the default branch on GitHub.
+
 This repository is public documentation for Roští customers and their AI agents.
 Include only information relevant to using the service: supported behavior,
 public API contracts, customer workflows, troubleshooting customers can perform,
