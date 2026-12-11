@@ -8,6 +8,8 @@ několika dnů. I když máme zálohování otestované a pravidelně provádím
 doporučujeme každému uživateli provést i vlastní zálohu, protože vy víte nejlépe jakým
 způsobem vaši aplikaci zazálohovat tak, aby nedošlo k poškození žádných dat.
 
+Hosting není náhradou nezávislého zálohovacího úložiště.
+
 # Backup aplikačních dat
 
 Během zálohování aplikací se **snažíme vyhnout datům**, které nejsou kritickou součástí aplikace.
