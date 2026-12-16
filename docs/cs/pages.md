@@ -18,6 +18,8 @@ Wildcard domény (například `*.example.com`) podporují HTTPS, pokud jejich DN
 
 Pokud je v seznamu alespoň dvojice domén, můžete v nastavení **Proxy** zapnout **Přesměrování na první doménu**. Všechny ostatní domény pak přesměrují návštěvníky na první doménu uvedenou v seznamu.
 
+V detailu webu Pages na záložce **Proxy** můžete nezávisle zapnout nebo vypnout **HTTP/2** a **HTTP/3**. Oba protokoly jsou ve výchozím stavu zapnuté. Kliknutím na **Uložit** použijete volbu pro všechny domény. Vypnutím obou protokolů zůstane HTTPS dostupné přes HTTP/1.1. V REST API a MCP odpovídají přepínačům pole `http2` a `http3`. Vynechaná pole se nemění.
+
 V záložce **Proxy** můžete nastavit také **HSTS** pro všechny domény webu. Prohlížeč si po úspěšném připojení přes HTTPS zapamatuje, že má po zadanou dobu používat pouze HTTPS. Jakmile ověříte funkční HTTPS na všech doménách, začněte krátkou dobou a postupně ji prodlužujte. Hodnota 0 vypne odesílání hlavičky HSTS. Prohlížeče mohou dříve uloženou hodnotu používat až do jejího vypršení.
 
 Přes REST API změňte nastavení požadavkem `PUT /api-n/{company_id}/pages/{page_id}/proxy` s tělem například `{"hsts": 3600}`. Hodnota je v sekundách. Pokud pole `hsts` vynecháte, použije se dosavadní nastavení. Stejné pole nabízí nástroj MCP `update_page_proxy`.
