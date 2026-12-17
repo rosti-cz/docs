@@ -19,12 +19,19 @@ flowchart LR
 
 ## Aktivace v administraci
 
-Pokud registrujete doménu přímo přes Roští, administrace DNSSEC zapíná automaticky: vytvoří nebo použije DNS zónu, zapne DNSSEC v DNSAPI a předá DNSKEY údaje registrátorovi. Pokud ještě nejsou klíče připravené, registrace se neodešle a platba se nestrhne; zkuste registraci za chvíli zopakovat. U už registrovaných domén můžete synchronizaci DNSSEC spustit v detailu domény tlačítkem **Zapnout nebo synchronizovat DNSSEC**.
+Při registraci domény přes Roští administrace automaticky zapne DNSSEC a předá klíče registrátorovi. Pokud klíče ještě nejsou připravené, registrace se neodešle a platba se nestrhne. Zkuste registraci za chvíli zopakovat.
 
-1. Přejděte do administrace Roští → **DNS** → vyberte doménu.
-2. V sekci **DNSSEC** klikněte na tlačítko **Zapnout DNSSEC**.
-3. Chvíli počkejte — BIND vygeneruje kryptografické klíče (obvykle do minuty).
-4. Po načtení stránky se v sekci DNSSEC zobrazí hodnoty pro registrátora. Většina registrátorů používá **DS záznam**, někteří ale požadují hodnoty ze sekce **DNSKEY**.
+V administraci otevřete **Domény**, vyberte doménu a nad seznamem záznamů najděte sekci **DNSSEC**.
+
+### Doména registrovaná u Roští
+
+Tlačítkem **Zapnout DNSSEC** zapnete podepisování zóny. Administrace předá klíče registrátorovi automaticky. V sekci vidíte zvlášť stav zóny a stav u registrátora.
+
+Pokud se stavy liší nebo se klíče nepodařilo odeslat, klikněte na **Synchronizovat**. Administrace znovu načte aktuální nastavení zóny a přenese ho k registrátorovi. Při zapnutém DNSSEC odešle aktuální klíče, při vypnutém je u registrátora odstraní. Nastavení zóny se tím nezmění. Pokud klíče ještě nejsou připravené, zkuste synchronizaci za chvíli zopakovat.
+
+### Doména u jiného registrátora
+
+Klikněte na **Zapnout DNSSEC** a počkejte, než se vygenerují klíče. Zkopírujte **DS záznam pro registrátora** a vložte ho u svého registrátora. Pokud vyžaduje DNSKEY, rozbalte **DNSKEY**.
 
 !!! warning "Důležité pořadí kroků"
     Nejprve aktivujte DNSSEC u nás a počkejte na vygenerování DS záznamů. Teprve pak DS záznamy zadejte u registrátora. Nikdy neodstraňujte DNSSEC v Roští, pokud máte DS záznamy stále aktivní u registrátora — způsobilo by to nedostupnost domény.
@@ -78,9 +85,11 @@ Správně nakonfigurovaný DNSSEC vrátí vedle SOA záznamu také RRSIG záznam
 
 ## Vypnutí DNSSEC
 
-Pokud chcete DNSSEC deaktivovat:
+U domény registrované přes Roští klikněte na **Vypnout DNSSEC** a poté na **Potvrdit vypnutí**. Administrace nejdřív odstraní klíče u registrátora. Zónu ještě alespoň 48 hodin podepisujeme, aby mohly vypršet dříve uložené DS záznamy. Pokud DNSSEC mezitím znovu zapnete, podepisování bude pokračovat.
+
+U domény **u jiného registrátora** postupujte takto.
 
 1. Nejprve **odstraňte DS záznamy u registrátora** a počkejte na vypršení TTL (obvykle 24–48 hodin).
-2. Teprve poté klikněte na **Vypnout DNSSEC** v administraci Roști.
+2. Teprve poté klikněte na **Vypnout DNSSEC** v administraci Roští a potvrďte volbou **DS je odebraný, vypnout**.
 
 Přeskočení prvního kroku způsobí, že validující resolvery budou stále ověřovat podpisy, nenajdou klíče a doména bude pro uživatele nedostupná.
