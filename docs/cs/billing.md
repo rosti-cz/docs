@@ -45,7 +45,9 @@ Pro dobití kreditu přejděte do sekce *Platby* v administraci a vyberte časov
 
 ![Platby v administraci](../imgs/payments.png)
 
-Po odkliknutí je možné zaplatit přes QR kód, převodem na účet a po rozkliknutí zálohové faktury i kartou. Při vygenerování platby se vytvoří zálohová faktura, která neslouží jako daňový doklad. Ten vám bude zaslán automaticky po připsání částky na náš účet nebo na účet GoPay, která se nám stará o platby kartou.
+Při vytvoření platby vystavíme zálohovou fakturu. Zaplatit ji můžete bankovním převodem, přes QR kód nebo jednorázově kartou. Daňový doklad vám pošleme po přijetí platby.
+
+Pokud ruční dobití zopakujete do pěti minut se stejnou částkou a nezměněnými fakturačními údaji, měnou, slevou a DPH, vrátíme vám původní nezaplacenou platbu. Další zálohovou fakturu nevystavíme. Platí to i pro REST API a MCP. Přehled *Platby* se aktualizuje při návratu na stránku a každých 30 sekund, dokud je otevřený a viditelný.
 
 Odhad zbývajícího kreditu vychází ze spotřeby aplikací, virtuálních serverů (stacků) a e-mailových schránek za předchozí den. Jednorázové platby za domény se do denní spotřeby pro tento odhad nezapočítávají. Při poklesu odhadu přibližně pod sedm dní obdržíte upozornění na potřebu dobití. Při vyčerpání kreditu vás systém upozorňuje denně; záporný zůstatek vyvolá upozornění i tehdy, když předchozí den nebyla žádná spotřeba. Po běžné lhůtě pro dobití následuje zamčení účtu a později jeho smazání, o kterých vás systém také informuje. Pokud ke smazání dojde, ozvěte se nám co nejdříve; obnovu dat negarantujeme a dostupnost záloh se řídí aktuálním zálohovacím cyklem uvedeným ve smluvních podmínkách.
 
