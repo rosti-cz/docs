@@ -26,11 +26,27 @@ rosticli pages push   # nahraje soubory z aktuálního adresáře
 
 `pages init` se zeptá, zda chcete vytvořit nový web, nebo použít existující. Vybrané ID společnosti a webu uloží do `.rostistate`. Stavový soubor obsahuje informaci, že tento adresář patří ke službě Pages; příkazy pro stacky v takovém adresáři skončí chybou a naopak.
 
-Pokud chcete nahrávat jiný adresář než aktuální, použijte `--dir`:
+### Nahrání webu z jiného adresáře
+
+Pokud generátor webu ukládá hotový web do adresáře `output/`, spusťte z kořene projektu jeden z těchto příkazů:
 
 ```sh
-rosticli pages push --dir dist
+rosticli pages push --directory output/
+rosticli pages push -d output/
 ```
+
+Oba příkazy nahrají obsah adresáře přímo do kořene webu. Soubor `output/index.html` se zobrazí na adrese `/` a `output/assets/logo.svg` bude dostupný na `/assets/logo.svg`. Funguje i původní přepínač `--dir`.
+
+Při běžném nahrávání zůstanou na webu i soubory, které už v adresáři `output/` nejsou. Pokud je chcete smazat, nejprve zkontrolujte seznam změn a potom spusťte synchronizaci:
+
+```sh
+rosticli pages push -d output/ --delete --dry-run
+rosticli pages push -d output/ --delete
+```
+
+Přepínač `--delete` může odstranit i dříve nahrané soubory, které teď vylučujete pomocí `.rostiignore`.
+
+### Vynechání souborů při nahrávání
 
 Soubor `.rostistate` a soubory `.rostiignore` se nikdy nenahrávají. Další soubory můžete vynechat pomocí `.rostiignore`, který používá běžnou syntaxi podobnou `.gitignore`:
 
@@ -43,8 +59,28 @@ node_modules/
 Ve výchozím nastavení se ignore pravidla čtou ze souboru `./.rostiignore` v aktuálním adresáři. Jiný soubor určíte pomocí `--ignore-file`:
 
 ```sh
-rosticli pages push --dir dist --ignore-file .deployignore
+rosticli pages push -d output/ --ignore-file .deployignore
 ```
+
+Pravidla se vyhodnocují vůči nahrávanému adresáři. Například při použití `-d output/` vynechá pravidlo `/draft.html` soubor `output/draft.html`.
+
+### Vlastní chybová stránka 404
+
+Do kořene nahrávaného webu vložte soubor `404.html`. Při nahrávání pomocí `rosticli pages push` patří vedle `index.html` v kořeni projektu. Pokud používáte `-d output/`, nechte generátor vytvořit soubor `output/404.html`.
+
+Když návštěvník otevře neexistující adresu, Pages zobrazí obsah tohoto souboru a vrátí stavový kód HTTP 404. Adresa v prohlížeči zůstane stejná, proto u odkazů na styly a obrázky používejte cesty od kořene webu, například `/assets/style.css`.
+
+```html
+<!doctype html>
+<html lang="cs">
+  <meta charset="utf-8">
+  <title>Stránka nenalezena</title>
+  <h1>Tuto stránku jsme nenašli.</h1>
+  <a href="/">Zpět na úvodní stránku</a>
+</html>
+```
+
+Pokud na webu není `404.html`, Pages pro neznámé cesty dál používá `index.html`, pokud existuje. To se hodí pro aplikace, které směrují požadavky v prohlížeči. Pro návrat k tomuto chování odstraňte `404.html` i z webu, například příkazem `rosticli pages delete 404.html`.
 
 ### Více prostředí pomocí targetů
 
