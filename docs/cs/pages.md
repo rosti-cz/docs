@@ -82,6 +82,54 @@ Když návštěvník otevře neexistující adresu, Pages zobrazí obsah tohoto 
 
 Pokud na webu není `404.html`, Pages pro neznámé cesty dál používá `index.html`, pokud existuje. To se hodí pro aplikace, které směrují požadavky v prohlížeči. Pro návrat k tomuto chování odstraňte `404.html` i z webu, například příkazem `rosticli pages delete 404.html`.
 
+### Mezipaměť prohlížeče
+
+V administraci otevřete svůj web v **Pages → Proxy → Mezipaměť prohlížeče**. U každé skupiny můžete nastavit dobu platnosti od 0 do 31 536 000 sekund (jeden rok). Výchozí hodnota **Nikdy** (`0`) posílá hlavičku `Cache-Control: no-store`. Kladná hodnota nastaví `public, max-age` na zadaný počet sekund.
+
+Stejné nastavení můžete změnit v terminálu. Příkaz `set` mění pouze vybranou skupinu.
+
+```sh
+rosticli pages cache list
+rosticli pages cache list --json
+rosticli pages cache get images
+rosticli pages cache set images 86400
+rosticli pages cache set scripts 3600
+rosticli pages cache set scripts never
+```
+
+| Skupina | Na co se vztahuje |
+| --- | --- |
+| `404` | Odpovědi se stavem HTTP 404 včetně vlastní chybové stránky |
+| `hashed` | Soubory s hashem v názvu, například `app.12ab34cd.js` |
+| `documents` | HTML, HTM, XML a JSON |
+| `scripts` | CSS, JS, MJS a CJS |
+| `images` | AVIF, BMP, GIF, ICO, JPEG, JPG, PNG, SVG a WebP |
+| `fonts` | EOT, OTF, TTF, WOFF a WOFF2 |
+| `other` | Ostatní soubory |
+
+Skupina `hashed` má přednost před příponou. Pages rozpozná 8 až 64 šestnáctkových znaků mezi tečkou nebo pomlčkou a poslední příponou. Při kladné době platnosti přidá i `immutable`. Při každé změně obsahu proto změňte i název souboru. Nové nasazení ani zkrácení doby platnosti nevymaže kopie, které už mají návštěvníci uložené v prohlížeči.
+
+#### Výjimky v souboru .rostiheaders
+
+Soubor `.rostiheaders` vložte do kořene nahrávaného webu. Při použití `rosticli pages push -d output/` tedy patří do `output/.rostiheaders`.
+
+```text
+/assets/config.json
+  Cache-Control: no-store
+
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/data.json
+  Cache-Control: no-cache
+```
+
+**První odpovídající pravidlo má přednost před skupinou**, a to i pro odpovědi 404. V příkladu se `/assets/config.json` neukládá, zatímco ostatní soubory v `/assets/` mají platnost jednu hodinu. Cesta rozlišuje velká a malá písmena. Parametry za otazníkem se ignorují. Jedna hvězdička může zastoupit i více úrovní adresářů. Prázdné řádky a řádky začínající `#` se ignorují.
+
+Podporovaná je pouze hlavička `Cache-Control` s hodnotou `no-store`, `no-cache` (před použitím ověřit aktuálnost) nebo `max-age=N` s volitelným `public,` před hodnotou a `, immutable` za ní. Platí stejný rozsah sekund jako u skupin. Soubor může mít nejvýše 32 KiB a 100 pravidel. Chybné pravidlo způsobí odmítnutí souboru.
+
+Pro zrušení výjimek nahrajte prázdný soubor nebo spusťte `rosticli pages delete .rostiheaders`. Samotné smazání místního souboru při běžném nahrání ponechá jeho vzdálenou kopii na webu.
+
 ### Více prostředí pomocí targetů
 
 Stejně jako u stacků můžete v jednom adresáři spravovat více Pages webů, například `production` a `staging`:
